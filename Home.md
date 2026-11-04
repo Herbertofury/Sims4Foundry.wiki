@@ -1,4 +1,4 @@
-> **Start here:** [Owner requirements checklist](Owner-Requirements-Checklist) · [External tooling research](External-Tooling-Research-2026%E2%80%9011)
+> **Start here: [End-to-end game test runbook](Sims-4-End%E2%80%90to%E2%80%90End-Game-Test-Runbook) ·** [Owner requirements checklist](Owner-Requirements-Checklist) · [External tooling research](External-Tooling-Research-2026%E2%80%9011)
 
 # Sims4Foundry
 
