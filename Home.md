@@ -1,3 +1,5 @@
+> **Start here:** [Owner requirements checklist](Owner-Requirements-Checklist) · [External tooling research](External-Tooling-Research-2026%E2%80%9011)
+
 # Sims4Foundry
 
 Sims 4 Creator Studio project hub.
