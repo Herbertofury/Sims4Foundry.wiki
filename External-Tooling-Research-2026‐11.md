@@ -28,3 +28,8 @@ Research checked 2026-11-04. No comparison above establishes a speedup, compatib
 
 - [Motherlode](https://github.com/BigBadBleuCheese/Motherlode) is an MIT-licensed Python 3.7 decompiler whose author describes recompiling output with CPython 3.7 at -OO and checking each code object. Its report separates exact matches, normalized equivalent control flow and unverified results. The author reports 3,323 files and 72,954 code objects verified on their game installation; that is the creator’s result, not a Foundry or current-build validation. Engine-native modules are represented by stubs, and comments, docstrings and erased code cannot be recovered.
 - Evaluation case: on an authorized local game installation, record game version and input archive hashes; retain the tool version, Python build, exact/equivalent/unverified counts and report. Compare representative CAS, Live and Build symbols with the existing source/reference workflow and separately validate any proposed calls in-game. Do not publish EA game source or private mod data. Review equivalence normalization, source, dependencies and license before use. The launcher may download Python and overwrites prior output directories holding its reports, so isolate outputs and inspect the flow first. No speed, correctness or compatibility improvement over Foundry has been established.
+
+
+## Versioned tuning and patch review
+
+[LlamaLogic TuningArchive reuse research](Tuning-Patch-Reuse-Research) maps an existing source-backed versioned capture, three-way merge, package analysis and SimData workflow to Foundry. Start with read-only analysis: baseline inference, default conflict resolution and update options need explicit qualification before any write.
