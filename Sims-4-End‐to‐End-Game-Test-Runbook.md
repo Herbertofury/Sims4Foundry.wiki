@@ -31,6 +31,30 @@ The historical [command reference](https://github.com/Herbertofury/Sims4Foundry/
 - External CAS and Tray: open an authorized real Sim with morphs, skin, hair, clothing and CC; compare the same Sim against the game and installed manager/Tray Importer; play a real pose, edit the intended form, accept/cancel, save and reload. Verify missing or ambiguous assets, thumbnails, favorites, outfits and round trips. Do not publish private saves or creator/game assets.
 - Apex performance: match game build, hardware, settings, save copy and scenario. Capture base game and current Apex, reintroduce one component at a time, and retain complete frametime, input/scroll latency, load, CPU/GPU, memory and correctness evidence. Repeat cold/warm and stress cases. Repair or roll back each reproducible regression before adding another. Dropped/incomplete captures are invalid.
 
+### Historical command sequence (Apex-dependent)
+
+These are source-backed templates, not automatically safe commands. Bind CURRENT_VERIFIED_STATE to the current owned session, EXACT_SIM_ID to the selected Sim, and every NEW_* output to a fresh file. Check each result and receipt before the next step. Do not run against the unresolved 2026-11-04 session until its launch/recovery outcome is established.
+
+```text
+python tools/apex_cli.py wait --state "CURRENT_VERIFIED_STATE" --seconds 30
+python tools/apex_cli.py probe --state "CURRENT_VERIFIED_STATE" --output "NEW_EXTERNAL_PROOF.json"
+python tools/apex_cli.py game resume --state "CURRENT_VERIFIED_STATE" --background --output "NEW_RESUME_PROOF.json"
+python tools/apex_cli.py game cas --state "CURRENT_VERIFIED_STATE" --sim-id "EXACT_SIM_ID" --value full --seconds 45 --output "NEW_ENTRY_PROOF.json"
+python -X utf8 tools/apex_cli.py cas status --state "CURRENT_VERIFIED_STATE" --sim-id "EXACT_SIM_ID" --output "NEW_CAS_STATUS.json"
+python -X utf8 tools/apex_cli.py cas panel --panel skin_details --state "CURRENT_VERIFIED_STATE" --sim-id "EXACT_SIM_ID"
+python -X utf8 tools/apex_cli.py cas outfit --category 0 --index 1 --state "CURRENT_VERIFIED_STATE" --sim-id "EXACT_SIM_ID"
+python -X utf8 tools/apex_cli.py cas result --request-id "RETURNED_REQUEST_ID" --state "CURRENT_VERIFIED_STATE" --sim-id "EXACT_SIM_ID" --output "NEW_RESULT.json"
+```
+
+A panel or outfit request is not itself proof of a visible change; verify later readback. Choose exactly one intended exit policy, after completing the applicable test and reconciliation:
+
+```text
+python tools/apex_cli.py game shutdown --state "CURRENT_VERIFIED_STATE" --background --output "NEW_SAVE_EXIT_PROOF.json"
+python tools/apex_cli.py game exit --state "CURRENT_VERIFIED_STATE" --background --sim-id "EXACT_SIM_ID" --household-id "EXACT_HOUSEHOLD_ID" --save-guid "EXACT_SAVE_GUID" --output "NEW_UNSAVED_EXIT_PROOF.json"
+```
+
+The first is save-and-exit; the second is unsaved exit with exact household/save binding. Neither proves reload by itself. Independent Foundry commands and their current incomplete live qualification are documented in the linked profile/launch guide, not interchangeable with these templates.
+
 ## 4. Exit, restore, repeat
 
 1. Explicitly select save-and-exit or unsaved exit. In the historical route, game shutdown is save-and-exit; game exit is a distinct unsaved path requiring exact Sim, household and save GUID. A game quit request only opens a menu. See the command reference above.
